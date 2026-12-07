@@ -1,0 +1,235 @@
+/* QuoteMyLead · branded documents (js/docs.js). The document keeps its own paper palette, so it reads the
+   same in the site's light and dark themes and when printed. The contractor's brand arrives as --b (brand),
+   --b-ink (text on brand), --b-text (brand as text, darkened when the brand is light) and --a (accent). */
+
+.qd-fit { position: relative; overflow: hidden; }
+.qd-fit > .qdoc { transform-origin: 0 0; }
+
+.qdoc {
+  --ink: #15171a; --ink-2: #4b5057; --ink-3: #767c83; --line: #e6e3da; --paper: #ffffff;
+  --tint: color-mix(in srgb, var(--b) 7%, #ffffff);
+  position: relative; width: 816px; padding: 56px 64px 40px; overflow: hidden;
+  background: var(--paper); color: var(--ink); border-radius: 6px;
+  font: 400 13px/1.5 var(--fb); letter-spacing: 0; text-align: left; font-variant-numeric: tabular-nums;
+}
+.qdoc *, .qdoc *::before, .qdoc *::after { box-sizing: border-box; }
+:where(.qdoc) :where(p, h1, h2, h3, dl, dd, ol) { margin: 0; }
+.qdoc img, .qdoc svg { display: block; max-width: none; }
+.qd-k { margin-bottom: 6px; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+
+/* Banner (optional) */
+.qd-banner { height: 120px; margin-bottom: 36px; border-radius: 10px; overflow: hidden; background: var(--b); }
+.qd-banner img { width: 100%; height: 100%; object-fit: cover; }
+.qd-banner svg { width: 100%; height: 100%; }
+.qd-banner .g-bg { fill: var(--b); }
+.qd-banner .g-a { stroke: var(--a); }
+.qd-banner .g-l { stroke: var(--b-ink); opacity: .28; }
+.qd-banner .g-dot { fill: var(--a); }
+.qd-banner--color { background: linear-gradient(90deg, var(--b) 0 72%, var(--a) 72% 100%); }
+
+/* Header: the contractor's logo and name lead; the document number sits opposite */
+.qd-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.qd-head.qd-logo-right .qd-brand { order: 2; flex-direction: row-reverse; text-align: right; }
+.qd-head.qd-logo-right .qd-ref { text-align: left; }
+.qd-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.qd-mark { width: 46px; height: 46px; flex: none; }
+.qd-mk-bg { fill: var(--b); }
+.qd-mk-fg { fill: var(--b-ink); }
+.qd-logo-img { width: auto; height: auto; max-width: 168px; max-height: 52px; object-fit: contain; }
+.qd-biz b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.qd-biz span { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+.qd-ref { flex: none; text-align: right; }
+.qd-ref b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.qd-kind { display: none; }
+.qd-sample { display: inline-block; margin-top: 5px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 10px; color: var(--ink-3); }
+.qd-title {
+  margin: 44px 0 34px; font-family: var(--fh); font-weight: var(--fh-w); font-style: var(--fh-style);
+  font-size: 76px; line-height: .9; letter-spacing: -.04em; color: var(--ink);
+}
+
+/* Parties and dates */
+.qd-parties { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 32px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.qd-parties b { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 600; }
+.qd-parties span { display: block; color: var(--ink-2); }
+.qd-dates { display: grid; align-content: start; gap: 12px; text-align: right; }
+.qd-dates dt { font-size: 11px; color: var(--ink-3); }
+.qd-dates dd { font-size: 14px; font-weight: 500; }
+.qd-job { display: flex; gap: 12px; align-items: baseline; margin-top: 22px; font-size: 14px; font-weight: 500; }
+.qd-job .qd-k { margin: 0; }
+.qd-scope { margin-top: 8px; max-width: 60ch; color: var(--ink-2); }
+
+/* Line items */
+.qd-items { width: 100%; margin-top: 14px; border-collapse: collapse; }
+.qd-items th { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 500; color: var(--ink-3); text-align: left; }
+.qd-items td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.qd-items .n { padding-left: 18px; text-align: right; white-space: nowrap; }
+.qd-items td b { display: block; font-size: 13.5px; font-weight: 500; }
+.qd-items td small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--ink-3); }
+.qd-items td:last-child { font-weight: 600; }
+
+/* Totals, with the note or payment details beside them */
+.qd-sum { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 48px; margin-top: 22px; align-items: start; }
+.qd-note p:not(.qd-k), .qd-pay dd { color: var(--ink-2); }
+.qd-pay dl { display: grid; gap: 6px; }
+.qd-pay div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; }
+.qd-pay dt { color: var(--ink-3); }
+.qd-totals { display: grid; gap: 7px; }
+.qd-totals > div { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
+.qd-totals dd { color: var(--ink); white-space: nowrap; }
+.qd-totals .qd-total { align-items: baseline; margin-top: 4px; padding-top: 12px; border-top: 2px solid var(--ink); color: var(--ink); font-size: 15px; font-weight: 600; }
+.qd-total dd { font-size: 24px; letter-spacing: -.02em; }
+.qd-totals .qd-due { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: var(--tint); color: var(--b-text); font-weight: 600; }
+.qd-due dd { color: var(--b-text); }
+
+/* Contract: terms and signatures */
+.qd-terms { margin-top: 30px; }
+.qd-terms ol { display: grid; gap: 4px; padding-left: 18px; color: var(--ink-2); }
+.qd-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+.qd-sig { display: flex; align-items: flex-end; height: 66px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+.qd-sig img { max-height: 60px; max-width: 100%; }
+.qd-sig svg { height: 50px; width: auto; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qd-sig.is-empty { border-bottom: 1px dashed var(--ink-3); color: var(--ink-3); font-size: 12px; }
+.qd-typed { font: italic 400 38px/1 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; }
+.qd-signer { display: grid; margin-top: 8px; }
+.qd-signer b { font-weight: 600; }
+.qd-signer span { font-size: 11.5px; color: var(--ink-3); }
+.qd-signer .qd-signed { color: var(--b-text); }
+
+.qd-thanks { margin-top: 32px; color: var(--ink-2); }
+.qd-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink-3); }
+.qd-made { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+.qd-made b { font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
+/* Our mark keeps our colours on any contractor's paper, and stays smaller than their logo */
+.qd-qml { width: 15px; height: 15px; flex: none; }
+.qd-qml .q-b { fill: #173529; }
+.qd-qml .q-n { fill: none; stroke: #d1ea67; stroke-width: 6; stroke-linecap: round; }
+.qd-qml .q-h { fill: #d1ea67; }
+
+/* Job trail: estimate, contract, invoice. The document you hold is the ringed step. */
+.qd-trail { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 30px; padding: 0; }
+.qd-trail li { position: relative; display: grid; gap: 1px; padding: 22px 16px 0 0; font-size: 11px; color: var(--ink-3); }
+.qd-trail li::before { content: ""; position: absolute; top: 6px; left: 14px; right: 0; border-top: 1px dashed var(--ink-3); opacity: .6; }
+.qd-trail li.is-done::before { border-top: 2px solid var(--b-text); top: 5.5px; opacity: 1; }
+.qd-trail li:last-child::before { display: none; }
+.qd-trail i { position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink-3); background: var(--paper); }
+.qd-trail .is-done i { border-color: var(--b-text); background: var(--b-text); }
+.qd-trail .is-done i::after { content: ""; position: absolute; left: 3.5px; top: 1.5px; width: 3px; height: 6px; border: solid var(--paper); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.qd-trail .is-on i { border: 2px solid var(--b-text); }
+.qd-trail .is-on i::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--a); }
+.qd-trail b { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.qd-trail .is-next b { font-weight: 500; color: var(--ink-3); }
+.qd-trail .is-on span { color: var(--b-text); }
+
+/* Invoice: balance dial */
+.qd-gauge { display: flex; align-items: center; gap: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; }
+.qd-gauge svg { width: 128px; flex: none; overflow: visible; }
+.qd-gauge .g-track, .qd-gauge .g-paid { fill: none; stroke-width: 10; }
+.qd-gauge .g-track { stroke: var(--line); }
+.qd-gauge .g-paid { stroke: var(--b-text); }
+.qd-gauge .g-tick { stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; }
+.qd-gauge .g-needle { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.qd-gauge .g-hub { fill: var(--a); stroke: var(--ink); stroke-width: 2; }
+.qd-gauge-t { min-width: 0; }
+.qd-gauge-t .qd-k { margin-bottom: 4px; }
+.qd-gauge-t b { display: block; font-family: var(--fh); font-weight: var(--fh-w); font-style: var(--fh-style); font-size: 36px; line-height: 1; letter-spacing: -.03em; color: var(--b-text); white-space: nowrap; }
+.qd-gauge-t span { display: block; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); }
+
+/* Invoice: the homeowner signs off the finished work */
+.qd-signoff { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.qd-signoff-h { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.qd-signoff-h .qd-k { margin: 0; }
+.qd-signoff-h p:not(.qd-k) { color: var(--ink-2); }
+.qd-signoff .qd-signs { margin-top: 10px; }
+
+/* Invoice: tear-off remittance stub, cut along the ticket line */
+.qd-stub { margin-top: 30px; }
+.qd-cut { display: flex; align-items: center; gap: 12px; margin: 0 -64px 16px; font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+.qd-cut::before, .qd-cut::after { content: ""; flex: 1; border-top: 1.5px dashed var(--ink-3); }
+.qd-cut::before { margin-left: 10px; }
+.qd-cut::after { margin-right: 10px; }
+.qd-stub-in { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 32px; align-items: start; }
+.qd-stub-to b { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 600; }
+.qd-stub-to span { display: block; color: var(--ink-2); }
+.qd-stub-to .qd-stub-alt { margin-top: 10px; font-size: 11.5px; color: var(--ink-3); }
+.qd-stub-dl { display: grid; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.qd-stub-dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 14px; }
+.qd-stub-dl > div + div { border-top: 1px solid var(--line); }
+.qd-stub-dl dt { color: var(--ink-3); }
+.qd-stub-dl dd { font-weight: 500; }
+.qd-stub-dl .qd-stub-due { background: var(--tint); }
+.qd-stub-dl .qd-stub-due dt, .qd-stub-dl .qd-stub-due dd { color: var(--b-text); font-weight: 600; }
+.qd-blank { display: inline-block; width: 120px; border-bottom: 1px solid var(--ink); }
+
+/* ---------- Signature: a brand band carries the logo and the document name ---------- */
+.qdoc--signature { padding-top: 0; }
+.qdoc--signature .qd-banner { margin: 0 -64px; height: 96px; border-radius: 0; }
+.qdoc--signature .qd-head { align-items: flex-end; margin: 0 -64px 36px; padding: 40px 64px 34px; background: var(--b); color: var(--b-ink); border-bottom: 6px solid var(--a); }
+.qdoc--signature .qd-mk-bg { fill: var(--b-ink); }
+.qdoc--signature .qd-mk-fg { fill: var(--b); }
+.qdoc--signature .qd-biz span, .qdoc--signature .qd-sample { color: inherit; opacity: .78; border-color: currentColor; }
+.qdoc--signature .qd-kind { display: block; margin-bottom: 6px; font-family: var(--fh); font-weight: var(--fh-w); font-style: var(--fh-style); font-size: 46px; line-height: 1; letter-spacing: -.03em; }
+.qdoc--signature .qd-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
+.qdoc--signature .qd-items th { border-bottom-color: var(--b); color: var(--b-text); }
+.qdoc--signature .qd-totals { padding: 16px 18px; border-radius: 10px; background: var(--tint); }
+.qdoc--signature .qd-totals .qd-total { border-top-color: var(--b); }
+.qdoc--signature .qd-total dd { color: var(--b-text); }
+.qdoc--signature .qd-totals .qd-due { background: var(--b); color: var(--b-ink); }
+.qdoc--signature .qd-totals .qd-due dd { color: var(--b-ink); }
+.qdoc--signature .qd-gauge { border: 0; background: var(--tint); }
+.qdoc--signature .qd-stub-dl { border-color: var(--b-text); }
+
+/* ---------- Editorial: oversized title, ruled columns, numbered lines ---------- */
+.qdoc--editorial .qd-banner { height: 150px; }
+.qdoc--editorial .qd-title { margin: 40px 0 34px; font-size: 128px; line-height: .82; letter-spacing: -.045em; color: var(--b-text); }
+.qdoc--editorial .qd-parties { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 0; padding-bottom: 8px; }
+.qdoc--editorial .qd-parties > * { padding: 0 18px; border-left: 2px solid var(--a); }
+.qdoc--editorial .qd-dates { text-align: left; }
+.qdoc--editorial .qd-items { counter-reset: row; }
+.qdoc--editorial .qd-items th { border-bottom-color: var(--line); }
+.qdoc--editorial .qd-items th:first-child, .qdoc--editorial .qd-items td:first-child { position: relative; padding-left: 36px; }
+.qdoc--editorial .qd-items td:first-child::before { counter-increment: row; content: counter(row, decimal-leading-zero); position: absolute; left: 0; top: 14px; font-size: 11px; color: var(--ink-3); }
+.qdoc--editorial .qd-totals .qd-total { flex-direction: column; align-items: flex-end; gap: 2px; border-top-width: 1px; }
+.qdoc--editorial .qd-gauge { padding: 0 0 0 18px; border: 0; border-left: 2px solid var(--a); border-radius: 0; }
+.qdoc--editorial .qd-trail i { border-radius: 2px; }
+.qdoc--editorial .qd-total dd { font-family: var(--fh); font-weight: var(--fh-w); font-style: var(--fh-style); font-size: 46px; line-height: 1; color: var(--b-text); }
+
+/* ---------- Print / save as PDF ---------- */
+#qdPrint { display: none; }
+@media print {
+  body:has(> #qdPrint) > :not(#qdPrint) { display: none !important; }
+  html, body { background: #fff !important; }
+  #qdPrint { display: block !important; }
+  #qdPrint .qdoc { width: auto; padding: 0 0 8px; transform: none; border-radius: 0; box-shadow: none; overflow: visible; }
+  #qdPrint .qdoc--signature .qd-banner, #qdPrint .qdoc--signature .qd-head { margin-left: 0; margin-right: 0; }
+  #qdPrint .qdoc--signature .qd-head { padding-left: 28px; padding-right: 28px; border-radius: 6px; }
+  .qdoc, .qdoc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* A little tighter on paper, so an estimate or invoice fits one Letter or A4 page */
+  #qdPrint .qdoc { font-size: 12px; zoom: .93; }
+  #qdPrint .qd-banner { height: 52px; margin-bottom: 14px; }
+  #qdPrint .qdoc--signature .qd-banner { height: 48px; margin-bottom: 0; }
+  #qdPrint .qdoc--signature .qd-head { padding-top: 22px; padding-bottom: 18px; margin-bottom: 20px; }
+  #qdPrint .qdoc--signature .qd-kind { font-size: 38px; }
+  #qdPrint .qd-title { margin: 14px 0 14px; font-size: 42px; }
+  #qdPrint .qdoc--editorial .qd-title { font-size: 72px; }
+  #qdPrint .qd-parties { padding-bottom: 18px; }
+  #qdPrint .qd-items td { padding: 5px 0; line-height: 1.3; }
+  #qdPrint .qd-parties, #qdPrint .qd-totals, #qdPrint .qd-pay { line-height: 1.4; }
+  #qdPrint .qd-job { margin-top: 14px; }
+  #qdPrint .qd-sum { margin-top: 14px; }
+  #qdPrint .qd-thanks { margin-top: 14px; }
+  #qdPrint .qd-foot { margin-top: 10px; padding-top: 10px; }
+  #qdPrint .qd-items th { padding-bottom: 6px; }
+  #qdPrint .qdoc--editorial .qd-items th:first-child, #qdPrint .qdoc--editorial .qd-items td:first-child { padding-left: 36px; }
+  #qdPrint .qdoc--editorial .qd-items td:first-child::before { top: 7px; }
+  #qdPrint .qd-trail { margin-bottom: 18px; }
+  #qdPrint .qd-trail li { padding-top: 18px; }
+  #qdPrint .qd-gauge { padding: 12px 16px; }
+  #qdPrint .qd-gauge svg { width: 108px; }
+  #qdPrint .qd-signoff { margin-top: 18px; padding-top: 14px; }
+  #qdPrint .qd-signs { margin-top: 16px; }
+  #qdPrint .qd-sig { height: 52px; }
+  #qdPrint .qd-stub { margin-top: 18px; }
+  #qdPrint .qd-cut { margin-left: 0; margin-right: 0; margin-bottom: 12px; }
+  .qd-items thead { display: table-header-group; }
+  .qd-items tr, .qd-sum, .qd-terms, .qd-signs, .qd-parties, .qd-head, .qd-signoff, .qd-stub, .qd-trail { break-inside: avoid; }
+}

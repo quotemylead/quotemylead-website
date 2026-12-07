@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Line drawing of a homeowner on porch steps looking at a phone, coffee beside them"><style>*{vector-effect:non-scaling-stroke}</style>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 214h224M28 214v-20h184v20M48 194v-20h144v20"/>
+  <path d="M40 210h30M150 190h30" stroke-opacity=".35"/>
+  <circle cx="124" cy="78" r="15"/>
+  <path d="M110 72c4-12 22-14 28-2" stroke-opacity=".6"/>
+  <path d="M118 93v6M130 93v6"/>
+  <path d="M106 104c12-6 26-6 38 0l2 68h-40l-2-16z"/>
+  <path d="M134 108l4 58M139 108l4 58" stroke-opacity=".35"/>
+  <path d="M106 156H78c-6 0-9 3-9 8v30M146 172H90c-4 0-6 2-6 6v16M62 194h26"/>
+  <path d="M88 160l-6 8M96 160l-6 9M104 160l-6 10M112 162l-5 8" stroke-opacity=".35"/>
+  <path d="M108 108c-10 18-8 30 2 34"/>
+  <path d="M142 108c4 14 0 28-14 34"/>
+  <rect x="108" y="128" width="12" height="20" rx="2" transform="rotate(-14 114 138)"/>
+  <path d="M100 124l-6-4M98 132h-7M101 140l-6 4" stroke-opacity=".5"/>
+  <path d="M162 158h14v16h-14zM176 162c6 0 6 8 0 8"/>
+  <path d="M166 152c-3-3 3-5 0-8M172 152c-3-3 3-5 0-8" stroke-opacity=".55"/>
+</g></svg>

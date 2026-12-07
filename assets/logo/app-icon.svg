@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="QuoteMyLead app icon">
+  <rect width="180" height="180" rx="40" fill="#24483a"/>
+  <g transform="translate(40 38) scale(1.55)">
+    <circle cx="33" cy="30" r="27" fill="#f6f4ec"/>
+    <path d="M13.5 44.5 4 61l20.5-7.5z" fill="#f6f4ec"/>
+    <rect x="31" y="8" width="4" height="6.5" rx="2" fill="#24483a"/>
+    <path d="M33 30l13.4-7.75" stroke="#24483a" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="30" r="5" fill="#d1ea67"/>
+  </g>
+</svg>

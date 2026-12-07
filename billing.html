@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up your plan · QuoteMyLead</title>
+<meta name="description" content="Choose a QuoteMyLead plan: a free 15-day Starter trial, Growth at $199/month or Growth Partner at $999/month.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24483a">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..700&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="css/site.css?v=44">
+<link rel="stylesheet" href="css/billing.css?v=3">
+</head>
+<body class="bill-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr scrolled" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html" aria-label="QuoteMyLead home">
+      <svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="33" cy="30" r="27" class="dial-body"/><path d="M13.5 44.5 4 61l20.5-7.5z" class="dial-body"/><rect x="31" y="8" width="4" height="6.5" rx="2" class="dial-ink"/><g class="needle"><path d="M33 30l13.4-7.75" class="dial-needle"/></g><circle cx="33" cy="30" r="5" class="dial-ink"/></svg>
+      <span>quotemylead</span>
+    </a>
+    <div class="bill-hdr">
+      <span class="bill-secure"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Payments by Stripe</span>
+      <a class="text-link" href="index.html#pricing">Back to pricing</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="bill">
+  <div class="wrap">
+    <div class="bill-head">
+      <p class="num"><span>Billing</span>Set up your plan</p>
+      <h1 class="bill-h">Pick your plan. Start <em>growing</em>.</h1>
+      <p class="bill-banner" id="billBanner" role="status" hidden></p>
+    </div>
+
+    <div class="bill-grid" id="billGrid">
+      <!-- Set data-api to your backend (e.g. https://app.quotemylead.com). Empty = preview mode: no account is created and nothing is charged. -->
+      <form class="bform" id="bform" data-api="" novalidate>
+
+        <!-- 1 · Plan -->
+        <fieldset class="bstep">
+          <legend><span class="tnum">01</span>Your plan</legend>
+          <p class="b-rec" id="bRec" hidden></p>
+          <div class="bplans">
+            <label class="bplan">
+              <input type="radio" name="plan" value="starter">
+              <span class="bplan-in">
+                <span class="bplan-top"><b>Starter</b><span class="tnum">$0</span></span>
+                <span class="bplan-sub">15-day free trial</span>
+                <span class="bplan-for">Try the quote experience on your site, with free setup and onboarding.</span>
+              </span>
+            </label>
+            <label class="bplan">
+              <input type="radio" name="plan" value="growth">
+              <span class="bplan-in">
+                <span class="bplan-top"><b>Growth</b><span class="tnum">$199</span></span>
+                <span class="bplan-sub">per month</span>
+                <span class="bplan-for">Your quote widget, live for good, with alerts, text-back and lead tracking.</span>
+              </span>
+            </label>
+            <label class="bplan">
+              <input type="radio" name="plan" value="partner">
+              <span class="bplan-in">
+                <span class="bplan-top"><b>Growth Partner</b><span class="tnum">$999</span></span>
+                <span class="bplan-sub">per month</span>
+                <span class="bplan-for">Everything in Growth, plus ads, automation, website and creative support.</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Starter: card is optional -->
+          <div class="bchoice" data-when="starter">
+            <p class="bchoice-q" id="q-after">After your 15-day trial</p>
+            <div class="bopts" role="radiogroup" aria-labelledby="q-after">
+              <label class="bopt"><input type="radio" name="after" value="card">
+                <span><b>Add a card and continue on Growth</b><small id="optCardNote">Nothing is charged during the trial. Growth starts at $199/month after day 15.</small></span></label>
+              <label class="bopt"><input type="radio" name="after" value="skip">
+                <span><b>Skip the card</b><small>Your trial simply ends after day 15. Nothing is ever charged.</small></span></label>
+            </div>
+          </div>
+
+          <!-- Growth Partner: pay now or talk first -->
+          <div class="bchoice" data-when="partner">
+            <p class="bchoice-q" id="q-partner">How do you want to start?</p>
+            <div class="bopts" role="radiogroup" aria-labelledby="q-partner">
+              <label class="bopt"><input type="radio" name="path" value="subscribe">
+                <span><b>Subscribe now</b><small>$999 today, then monthly. We agree your scope together on a kickoff call.</small></span></label>
+              <label class="bopt"><input type="radio" name="path" value="call">
+                <span><b>Talk to us first</b><small>Book a strategy call. No payment until we agree the scope together.</small></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2 · Details -->
+        <fieldset class="bstep">
+          <legend><span class="tnum">02</span>Your details</legend>
+          <div class="bfields">
+            <div class="bfield"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required><span class="err"></span></div>
+            <div class="bfield"><label for="b-shop">Business name</label><input id="b-shop" name="shop" autocomplete="organization" required><span class="err"></span></div>
+            <div class="bfield"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+            <div class="bfield"><label for="b-phone">Mobile <small>optional</small></label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0100"><span class="err"></span></div>
+            <div class="bfield"><label for="b-site">Website <small id="siteOpt">where the quote widget will live</small></label><input id="b-site" name="website" type="url" inputmode="url" autocomplete="url" placeholder="https://yourshop.com"><span class="err"></span></div>
+            <div class="bfield"><label for="b-visits">Monthly website visitors <small>a rough guess is fine</small></label><input id="b-visits" name="visitors" inputmode="numeric" autocomplete="off" placeholder="0"><span class="err"></span></div>
+          </div>
+        </fieldset>
+
+        <!-- 3 · Payment -->
+        <fieldset class="bstep">
+          <legend><span class="tnum">03</span><span id="payTitle">Payment</span></legend>
+          <div class="bpay" id="bPay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
+            <p id="payText">You’ll add your card on Stripe’s secure checkout page. We never see or store your card number.</p>
+          </div>
+          <label class="bconsent" id="consentRow"><input type="checkbox" name="consent" id="b-consent"><span id="consentText">I authorise QuoteMyLead to charge my card.</span></label>
+          <span class="err" id="consentErr"></span>
+          <p class="bterms">By continuing you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+        </fieldset>
+
+        <p class="form-err" id="bformErr" hidden></p>
+        <button class="fancy" type="submit" id="bSend"><span class="fancy-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span><span class="fancy-label" id="bSendLabel" data-label="Continue">Continue</span></button>
+        <p class="bfine" id="bFine"></p>
+      </form>
+
+      <!-- Summary -->
+      <aside class="bsum" aria-labelledby="sumH">
+        <div class="bsum-in">
+          <p class="bsum-k" id="sumH">Summary</p>
+          <p class="bsum-plan"><b id="sumPlan">Starter</b><span id="sumPrice" class="tnum">$0 for 15 days</span></p>
+          <dl class="bsum-rows" id="sumRows"></dl>
+          <ul class="bsum-list" id="sumList"></ul>
+          <p class="bsum-note" id="sumNote"></p>
+        </div>
+        <p class="bsum-help">Questions first? <a class="text-link" href="mailto:hello@quotemylead.com">hello@quotemylead.com</a></p>
+      </aside>
+    </div>
+
+    <div class="bdone" id="bDone" role="status" tabindex="-1" hidden></div>
+  </div>
+</main>
+
+<footer class="bill-foot">
+  <div class="wrap"><p>Prices in US dollars.</p><div class="foot-legal"><p>© 2026 QuoteMyLead</p><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms of Service</a><a href="security.html">Security</a><a href="sitemap.html">Sitemap</a><button type="button" class="cookie-link" data-cookie-prefs>Cookie Preferences</button></nav></div></div>
+</footer>
+
+<script src="js/billing.js?v=4" defer></script>
+<script src="js/consent.js?v=1" defer></script>
+</body>
+</html>

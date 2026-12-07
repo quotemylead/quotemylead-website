@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Line drawing of a house with an outdoor unit beside it"><style>*{vector-effect:non-scaling-stroke}</style>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 202h304"/>
+  <path d="M62 202V104h158v98"/>
+  <path d="M46 108l95-68 95 68"/>
+  <path d="M182 70V46h16v36"/>
+  <path d="M70 100l71-50M84 100l57-40M98 100l43-30M112 100l29-20" stroke-opacity=".4"/>
+  <rect x="126" y="148" width="30" height="54"/><circle cx="150" cy="176" r="1.4"/>
+  <path d="M118 202v-4h46v4" />
+  <rect x="80" y="122" width="30" height="32"/><path d="M95 122v32M80 138h30"/>
+  <rect x="172" y="122" width="30" height="32"/><path d="M187 122v32M172 138h30"/>
+  <circle cx="141" cy="82" r="10"/><path d="M131 82h20M141 72v20"/>
+  <path d="M214 108v92M210 110v90" stroke-opacity=".4"/>
+  <rect x="244" y="170" width="40" height="32" rx="2"/><circle cx="264" cy="186" r="11"/><circle cx="264" cy="186" r="5"/>
+  <path d="M244 184h-14v18"/>
+  <path d="M20 202c-4-14 6-24 16-20 2-10 16-12 20-2 10-2 14 10 8 22" />
+  <path d="M28 196c2-4 6-6 10-5M44 192c3-3 7-3 10 0" stroke-opacity=".5"/>
+</g></svg>

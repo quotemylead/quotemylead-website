@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" aria-label="Van door decal: instant quote QR with QuoteMyLead badge, on an example shop's van">
+  <!-- Line-art van side, 1.5px strokes, decal sits on the sliding door -->
+  <rect width="520" height="340" fill="#f6f4ec"/>
+  <g fill="none" stroke="#141714" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 258V96c0-14 10-24 24-24h300c10 0 18 4 24 12l78 94c6 7 10 16 10 26v54c0 6-5 10-10 10H40c-6 0-10-4-10-10z"/>
+    <path d="M370 92l66 86H370z"/>
+    <path d="M206 84v184M362 84v184"/>
+    <circle cx="112" cy="270" r="34" fill="#f6f4ec"/><circle cx="112" cy="270" r="14"/>
+    <circle cx="400" cy="270" r="34" fill="#f6f4ec"/><circle cx="400" cy="270" r="14"/>
+    <path d="M338 176h14"/>
+    <path d="M30 236h476" stroke-opacity=".35"/>
+    <path d="M44 246h60M128 246h50" stroke-opacity=".35"/>
+  </g>
+  <!-- Shop name (example) -->
+  <text x="48" y="128" font-family="'42dot Sans', Arial, sans-serif" font-size="22" font-weight="700" fill="#141714">NORTHLINE</text>
+  <text x="48" y="150" font-family="'42dot Sans', Arial, sans-serif" font-size="11" letter-spacing="1.6" fill="#141714" fill-opacity=".7">HEATING &amp; AIR</text>
+  <!-- Decal on the door -->
+  <g transform="translate(220 102)">
+    <rect width="128" height="118" rx="12" fill="#24483a"/>
+    <text x="14" y="26" font-family="'42dot Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#fff">How much?</text>
+    <text x="14" y="42" font-family="'42dot Sans', Arial, sans-serif" font-size="10" fill="#fff" fill-opacity=".75">Scan for your price</text>
+    <rect x="14" y="52" width="44" height="44" rx="4" fill="#fff"/>
+    <g fill="#141714"><rect x="18" y="56" width="11" height="11"/><rect x="43" y="56" width="11" height="11"/><rect x="18" y="81" width="11" height="11"/><rect x="33" y="70" width="6" height="6"/><rect x="43" y="85" width="6" height="6"/><rect x="33" y="85" width="4" height="4"/></g>
+    <text x="64" y="70" font-family="'42dot Sans', Arial, sans-serif" font-size="9" fill="#d1ea67">60 seconds.</text>
+    <text x="64" y="82" font-family="'42dot Sans', Arial, sans-serif" font-size="9" fill="#d1ea67">No callback.</text>
+    <g transform="translate(14 101) scale(.17)"><circle cx="33" cy="30" r="27" fill="#fff"/><path d="M13.5 44.5 4 61l20.5-7.5z" fill="#fff"/><path d="M33 30l13.4-7.75" stroke="#24483a" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="30" r="5" fill="#24483a"/></g>
+    <text x="28" y="111" font-family="'42dot Sans', Arial, sans-serif" font-size="8" fill="#fff" fill-opacity=".8">by quotemylead</text>
+  </g>
+</svg>

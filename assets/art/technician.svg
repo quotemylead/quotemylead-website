@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-label="Line drawing of an HVAC technician holding a gauge set, seen from behind"><style>*{vector-effect:non-scaling-stroke}</style>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 250h140"/>
+  <circle cx="100" cy="44" r="15"/>
+  <path d="M85 42c3-14 27-14 30 0M85 42l-12 2"/>
+  <path d="M94 59v8M106 59v8"/>
+  <path d="M74 74c16-8 36-8 52 0l6 74H68z"/>
+  <path d="M100 70v78" stroke-opacity=".4"/>
+  <path d="M118 80l6 64M122 80l7 62M114 82l4 64" stroke-opacity=".35"/>
+  <path d="M74 76c-12 22-14 44-8 66"/><circle cx="67" cy="146" r="4"/>
+  <path d="M126 76c14 18 16 34 6 48"/>
+  <rect x="116" y="122" width="34" height="14" rx="3"/>
+  <circle cx="124" cy="116" r="7"/><circle cx="142" cy="116" r="7"/>
+  <path d="M124 116l3-3M142 116l2-4" />
+  <path d="M120 136c-8 30 4 48 18 60M146 136c10 24 2 44-8 62"/>
+  <path d="M68 142h64"/><rect x="70" y="142" width="16" height="20" rx="2"/>
+  <path d="M70 148l4 92h20l6-80 6 80h20l4-92"/>
+  <path d="M72 240h24v6H70zM104 240h24l2 6h-26z"/>
+</g></svg>
