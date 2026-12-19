@@ -48,7 +48,7 @@
     '<div class="ck-head"><h2 id="ckTitle">Cookie Preferences</h2><button type="button" class="ck-x" data-ck="close" aria-label="Close">×</button></div>' +
     '<p class="ck-intro">Choose what this site may store in your browser. You can change this any time from the footer.</p>' +
     row('ckNec', 'Necessary', 'Remembers your color theme and this choice. The site needs these to work.', true) +
-    row('ckAna', 'Analytics', 'Would help us see which pages are useful. Not in use today.', false) +
+    row('ckAna', 'Analytics', 'Counts visits to each page on our own server, so we can see which pages are useful. No cookies and no ID that could recognize you.', false) +
     row('ckMkt', 'Marketing', 'Would measure our ads on other sites. Not in use today.', false) +
     '<div class="ck-foot"><button type="button" class="ck-btn" data-ck="none">Only necessary</button>' +
     '<button type="button" class="ck-btn ck-primary" data-ck="save">Save choices</button></div></form>';

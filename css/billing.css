@@ -7,7 +7,7 @@
 .bill { padding: 72px 0 120px; }
 .bill-head { margin-bottom: 48px; }
 .bill-h { margin: 0; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.02; font-weight: 500; letter-spacing: -.035em; }
-.bill-h em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+.bill-h em { font-family: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
 .bill-banner { margin: 24px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--sand); font-size: 15px; }
 .bill-banner[hidden] { display: none; }
 
@@ -54,7 +54,7 @@
 .bfield { display: grid; gap: 6px; align-content: start; }
 .bfield label { font-size: 13px; color: var(--ink-2); }
 .bfield label small { color: var(--ink-3); }
-.bfield input { height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 400 16px/1 "42dot Sans", Arial, sans-serif; transition: border-color .2s; }
+.bfield input { height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 400 16px/1 "42dot Sans", "42dot Sans Fallback", Arial, sans-serif; transition: border-color .2s; }
 .bfield input::placeholder { color: var(--ink-3); }
 .bfield input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .bfield.bad input { border-color: #c4553b; }

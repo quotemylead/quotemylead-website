@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · QuoteMyLead</title>
+<meta name="description" content="Notes for HVAC shops on booking more of the calls you already pay for.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/quotemylead-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/blog.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#journal">Skip to articles</a>
+<header id="nav"></header>
+
+<main id="main">
+  <h1 class="sr">QuoteMyLead Blog: notes for HVAC shops</h1>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured articles">
+    <div class="slides" id="slides"></div>
+    <div class="hero-ctrl"><div class="wrap">
+      <button type="button" class="pause" id="pause" aria-label="Pause slides"></button>
+      <div class="segs" id="segs" role="group" aria-label="Choose a slide"></div>
+    </div></div>
+    <p class="sr" id="heroLive" aria-live="off"></p>
+  </section>
+
+  <section class="sec popular" aria-labelledby="popH">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2" id="popH">Popular Article</h2>
+        <div class="arrows"><button type="button" id="popPrev" aria-label="Previous articles" aria-controls="popTrack"><svg viewBox="0 0 22 22"><path d="M14 4l-7 7 7 7"/></svg></button><button type="button" id="popNext" aria-label="Next articles" aria-controls="popTrack"><svg viewBox="0 0 22 22"><path d="M8 4l7 7-7 7"/></svg></button></div>
+      </div>
+      <ul class="track" id="popTrack"></ul>
+    </div>
+  </section>
+
+  <div class="wrap nudge-host" id="nudgeHost"></div>
+
+  <section class="sec band-cream field" aria-labelledby="fieldH">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2 sm" id="fieldH">Field Projects</h2>
+        <fieldset class="chips" id="fieldChips"><legend class="sr">Show</legend></fieldset>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <p class="sr" id="fieldLive" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="journal" aria-labelledby="jH" tabindex="-1">
+    <div class="wrap">
+      <div class="sec-head jhead"><h2 class="h2" id="jH" tabindex="-1">Blog, Journal &amp; <em>Insights</em></h2>
+        <form class="search" role="search" id="searchForm"><label class="sr" for="q">Search articles</label><input type="search" id="q" placeholder="Search by title, topic, or story" autocomplete="off"><button type="button" class="clr" id="qClear" aria-label="Clear search" hidden>×</button><svg class="mag" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg></form>
+      </div>
+      <div class="chips jchips" id="jChips" role="radiogroup" aria-label="Topics"></div>
+      <div class="jline"><span id="count" aria-live="polite"></span><span id="orderLine" hidden></span><button type="button" class="textbtn" id="orderBtn" aria-pressed="false" hidden></button></div>
+      <ul class="grid" id="grid"></ul>
+      <div id="empty" hidden></div>
+      <div id="lastline" class="lastline" hidden></div>
+      <nav class="pages" id="pages" aria-label="Pages"></nav>
+      <p class="sr" id="pageLive" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="sec band-cream updates flowband" id="updates" aria-labelledby="upH">
+    <div class="wrap">
+      <div class="fb-head">
+        <h2 class="h2" id="upH">Get the next one <em>first.</em></h2>
+        <ol class="fb-route" id="fbRoute" aria-label="Steps">
+          <li data-s="0"><span class="mk"></span><b>01</b> Who’s reading</li>
+          <li data-s="1"><span class="mk"></span><b>02</b> Where we send it</li>
+          <li data-s="2"><span class="mk"></span><b>03</b> Done</li>
+        </ol>
+      </div>
+      <div class="fb-ticket" id="fbTicket">
+        <div class="fb-stub" id="fbStub"></div>
+        <div class="fb-perf" aria-hidden="true"></div>
+        <div class="fb-main" id="fbMain" aria-live="polite"></div>
+      </div>
+      <p class="fb-alt">Rather talk to a person?
+        <button type="button" class="textbtn" data-alt="demo">Book a demo</button>
+        <button type="button" class="textbtn" data-alt="peek">Try the quote peek</button></p>
+      <div id="panelHost" class="fb-more" hidden></div>
+    </div>
+  </section>
+</main>
+
+<aside class="sticky" id="sticky" aria-label="Next step" hidden>
+  <p id="stickyText"></p>
+  <button type="button" class="fancy lime" id="stickyBtn"><span class="fancy-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="fancy-label"></span></button>
+  <button type="button" class="icon-btn" id="stickyClose" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+</aside>
+
+<footer id="foot"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/copy.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

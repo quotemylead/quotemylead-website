@@ -181,7 +181,7 @@
       returnUrl: location.origin + location.pathname
     };
 
-    var api = (form.dataset.api || '').trim().replace(/\/+$/, '');
+    var api = (form.dataset.api || window.QML_API || '').trim().replace(/\/+$/, '');
     if (!api) {
       var pv = '<p class="pv">Preview mode: this page isn’t connected to a server yet, so no account was created and nothing was charged.</p>';
       var what = {

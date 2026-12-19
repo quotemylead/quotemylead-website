@@ -75,8 +75,8 @@
   }
 
   var MARK = '<svg class="qd-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" class="qd-mk-bg"/><path d="M24 9.5 35 37.5 24 31.2 13 37.5Z" class="qd-mk-fg"/></svg>';
-  /* Our dial mark, drawn as in the QuoteMyLead logo: forest body, lime needle */
-  var QML = '<svg class="qd-qml" viewBox="0 0 64 64" aria-hidden="true"><circle cx="33" cy="30" r="27" class="q-b"/><path d="M13.5 44.5 4 61l20.5-7.5z" class="q-b"/><path d="M33 30l13.4-7.75" class="q-n"/><circle cx="33" cy="30" r="5" class="q-h"/></svg>';
+  /* The QuoteMyLead icon (deliverables/logos): ring in ink, olive dot */
+  var QML = '<svg class="qd-qml" viewBox="-90 -90 189.88 189.88" aria-hidden="true" focusable="false"><path fill="currentColor" d="M26.181 81.918A86.000 86.000 0 1 1 81.918 26.181A44.000 44.000 0 0 0 51.256 27.144A58.000 58.000 0 1 0 27.144 51.256A44.000 44.000 0 0 0 26.181 81.918Z"/><path class="qml-dot" fill="#95AD45" d="M39.882 67.882a28.000 28.000 0 1 0 56.000 0a28.000 28.000 0 1 0 -56.000 0Z"/></svg>';
   /* Geometric header: a thermostat dial's rings, drawn in the brand and accent colours */
   var GEO = '<svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="150" class="g-bg"/>' +
     '<g fill="none" class="g-a"><circle cx="668" cy="75" r="34" stroke-width="2"/><circle cx="668" cy="75" r="60" stroke-width="1.5" opacity=".7"/><circle cx="668" cy="75" r="88" stroke-width="1.2" opacity=".45"/><circle cx="668" cy="75" r="118" stroke-width="1" opacity=".25"/></g>' +
@@ -198,7 +198,7 @@
     }
     var signedHere = (type === 'contract' && csig) || (type === 'invoice' && isig);
     o += '<footer class="qd-foot"><span>' + esc([b.name].concat(contact).join(' · ')) + '</span>' +
-      (st.attribution ? '<span class="qd-made">' + QML + '<span>' + (signedHere ? 'Signed online with' : 'Made with') + ' <b>quotemylead</b></span></span>' : '') + '</footer>';
+      (st.attribution ? '<span class="qd-made">' + QML + '<span>' + (signedHere ? 'Signed online with' : 'Made with') + ' <b>QuoteMyLead</b></span></span>' : '') + '</footer>';
     return o + '</article>';
   }
 

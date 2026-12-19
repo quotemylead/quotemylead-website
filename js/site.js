@@ -488,6 +488,14 @@
     var HOST_TZ = cfg.tz || 'America/New_York';
     var hours = (cfg.hours || '9-17').split('-').map(Number);
     var SLOT = +cfg.slot || 30, CALL = +cfg.call || 20, DAYS = +cfg.days || 10, NOTICE = (+cfg.notice || 12) * 3600e3;
+    var BUSY = {}; /* start times (ms) already booked, from the back office */
+    /* With a backend, its booking hours and taken times win over the data-* fallback */
+    window.addEventListener('qml:site', function (e) {
+      var b = e.detail && e.detail.booking;
+      if (b) { HOST_TZ = b.tz; hours = [b.startHour, b.endHour]; SLOT = b.slotMin; CALL = b.callMin; DAYS = b.days; NOTICE = b.noticeHours * 3600e3; }
+      BUSY = {}; (e.detail.busy || []).forEach(function (x) { BUSY[new Date(x.start).getTime()] = 1; });
+      if (!step2.hidden) renderDays();
+    });
     var localTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'your time zone';
     /* Offset of a time zone at a given instant, in ms */
     var tzOffset = function (tz, date) {
@@ -517,7 +525,7 @@
         var any = false;
         for (var mins = hours[0] * 60; mins + CALL <= hours[1] * 60; mins += SLOT) {
           var t = zoned(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), Math.floor(mins / 60), mins % 60, HOST_TZ);
-          if (t.getTime() - now >= NOTICE) { out.push(t); any = true; }
+          if (t.getTime() - now >= NOTICE && !BUSY[t.getTime()]) { out.push(t); any = true; }
         }
         if (any) added++;
       }
@@ -615,17 +623,22 @@
       if (!pickedSlot) { $('#cSlotErr').textContent = 'Pick a time for the call.'; var t = $('#cTimes button'); if (t) t.focus(); return; }
       var slotStart = pickedSlot, slotEnd = new Date(slotStart.getTime() + CALL * 60000);
       var first = esc(v.name.trim().split(' ')[0]);
-      var api = (form.dataset.api || '').trim().replace(/\/+$/, '');
-      var done = function (preview) {
+      var api = (form.dataset.api || window.QML_API || '').trim().replace(/\/+$/, '');
+      var done = function () {
         var ics = addToCalendar(slotStart, v.shop.trim());
         form.innerHTML = '<div class="sent" role="status"><h3>You’re booked, ' + first + '.</h3>' +
-          (preview ? '<p class="pv">Preview mode: this page isn’t connected to a server yet, so nothing was sent and no call is booked.</p>' : '') +
           '<p class="sent-when"><b>' + esc(fmtLong(slotStart)) + '</b><br><small>' + esc(localTz.replace(/_/g, ' ')) + ' · 20 minutes</small></p>' +
           '<p>We’ll email <b>' + esc(v.email.trim()) + '</b> with the call details.</p>' +
           '<p class="sent-links"><a class="text-link" style="color:#fff" href="' + ics + '" download="quotemylead-demo.ics">Add to calendar</a>' +
           '<a class="text-link" style="color:#fff" href="#demo">Play with the price while you wait →</a></p></div>';
       };
-      if (!api) { done(true); return; }
+      if (!api) {
+        // No server: nothing is booked, so don't say it is, and don't offer a calendar file for a call that doesn't exist.
+        form.innerHTML = '<div class="sent" role="status"><h3>Not booked: preview mode</h3>' +
+          '<p class="pv">This page isn’t connected to a server yet, so no call was booked and nothing was sent.</p>' +
+          '<p class="sent-links"><a class="text-link" style="color:#fff" href="mailto:hello@quotemylead.com">Email us to book →</a></p></div>';
+        return;
+      }
       var label = $('#cSendLabel');
       sendBtn.disabled = true; label.textContent = 'Booking…';
       var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 15000);
@@ -640,7 +653,7 @@
         .then(function (r) {
           clearTimeout(timer); sendBtn.disabled = false; label.textContent = label.dataset.label;
           if (r.res && r.res.ok) { done(false); return; }
-          if (r.res && r.res.status === 409) { pickedSlot = null; renderTimes(); formErr.textContent = 'That time was just taken. Please pick another.'; formErr.hidden = false; return; }
+          if (r.res && r.res.status === 409) { BUSY[slotStart.getTime()] = 1; pickedSlot = null; renderDays(); formErr.textContent = 'That time was just taken. Please pick another.'; formErr.hidden = false; return; }
           if (r.res && r.res.status === 400 && r.data.fields) { goStep(1); Object.keys(r.data.fields).forEach(function (k) { if (FIELD_IDS[k]) bad(FIELD_IDS[k], r.data.fields[k]); }); }
           formErr.textContent = !r.res ? 'We couldn’t reach our server. Try again, or email hello@quotemylead.com.'
             : r.res.status === 429 ? 'Too many messages from this connection. Please email hello@quotemylead.com.'

@@ -100,7 +100,7 @@
 .qd-made { display: inline-flex; align-items: center; gap: 7px; flex: none; }
 .qd-made b { font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
 /* Our mark keeps our colours on any contractor's paper, and stays smaller than their logo */
-.qd-qml { width: 15px; height: 15px; flex: none; }
+.qd-qml { width: 15px; height: 15px; flex: none; color: #24342B; }
 .qd-qml .q-b { fill: #173529; }
 .qd-qml .q-n { fill: none; stroke: #d1ea67; stroke-width: 6; stroke-linecap: round; }
 .qd-qml .q-h { fill: #d1ea67; }

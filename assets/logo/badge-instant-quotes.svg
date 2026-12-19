@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 44" role="img" aria-label="Instant quotes by QuoteMyLead">
   <rect x=".5" y=".5" width="259" height="43" rx="21.5" fill="#fff" stroke="#141714" stroke-opacity=".14"/>
-  <g transform="translate(12 9) scale(.4)">
-    <circle cx="33" cy="30" r="27" fill="#24483a"/><path d="M13.5 44.5 4 61l20.5-7.5z" fill="#24483a"/>
-    <path d="M33 30l13.4-7.75" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="30" r="5.5" fill="#fff"/>
-  </g>
-  <text x="46" y="27.5" font-family="'42dot Sans', Arial, sans-serif" font-size="14" fill="#141714" fill-opacity=".7">Instant quotes by <tspan font-weight="600" fill-opacity="1">quotemylead</tspan></text>
+  <g transform="translate(24.32 21.32) scale(0.1369)"><path fill="#24342B" d="M26.181 81.918A86.000 86.000 0 1 1 81.918 26.181A44.000 44.000 0 0 0 51.256 27.144A58.000 58.000 0 1 0 27.144 51.256A44.000 44.000 0 0 0 26.181 81.918Z"/><path fill="#95AD45" d="M39.882 67.882a28.000 28.000 0 1 0 56.000 0a28.000 28.000 0 1 0 -56.000 0Z"/></g>
+  <text x="46" y="27.5" font-family="'42dot Sans', Arial, sans-serif" font-size="14" fill="#141714" fill-opacity=".7">Instant quotes by <tspan font-weight="600" fill-opacity="1">QuoteMyLead</tspan></text>
 </svg>
