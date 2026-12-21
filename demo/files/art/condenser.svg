@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Line drawing of an outdoor AC condenser"><style>*{vector-effect:non-scaling-stroke}</style>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 178h192M30 178l6-7h170l6 7"/>
+  <path d="M50 171V62h140v109zM50 62l12-12h140l-12 12M190 171l12-12V50"/>
+  <circle cx="120" cy="116" r="40"/><circle cx="120" cy="116" r="30"/><circle cx="120" cy="116" r="19"/><circle cx="120" cy="116" r="4"/>
+  <path d="M120 76v80M80 116h80M92 88l56 56M148 88l-56 56" stroke-opacity=".55"/>
+  <path d="M193 66v96M196 63v96M199 60v96" stroke-opacity=".45"/>
+  <path d="M70 56h120M84 53h112" stroke-opacity=".35"/>
+  <path d="M50 140H38a6 6 0 0 0-6 6v25M50 152h-6a5 5 0 0 0-5 5v14"/>
+  <rect x="160" y="70" width="22" height="34" rx="2"/><circle cx="164" cy="74" r="1"/><circle cx="178" cy="100" r="1"/>
+  <path d="M58 166l-5 5M68 166l-5 5M78 166l-5 5M88 166l-5 5M98 166l-5 5M108 166l-5 5M118 166l-5 5M128 166l-5 5M138 166l-5 5M148 166l-5 5M158 166l-5 5M168 166l-5 5M178 166l-5 5M188 166l-5 5" stroke-opacity=".4"/>
+</g></svg>
